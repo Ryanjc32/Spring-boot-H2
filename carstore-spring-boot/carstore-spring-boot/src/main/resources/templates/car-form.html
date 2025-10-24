@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Carro - CarStore</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .navbar-brand {
+            font-weight: bold;
+        }
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .btn-group-actions {
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/admin/cars">
+                CarStore Admin
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin/cars">
+                            Gerenciar Carros
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/admin/cars">
+                            Carros
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/catalog">
+                          Ver Site
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/logout">
+                            <i class="fas fa-sign-out-alt"></i> Sair
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/admin/cars">Gerenciar Carros</a></li>
+                <li class="breadcrumb-item"><a href="/admin/cars">Carros</a></li>
+                <li class="breadcrumb-item active" th:text="${action == 'edit'} ? 'Editar Carro' : 'Novo Carro'">Novo Carro</li>
+            </ol>
+        </nav>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>
+                <i class="fas fa-plus-circle" th:if="${action == 'create'}"></i>
+                <i class="fas fa-edit" th:if="${action == 'edit'}"></i>
+                <span th:text="${action == 'edit'} ? 'Editar Carro' : 'Novo Carro'">Novo Carro</span>
+            </h2>
+            <a href="/admin/cars" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Voltar à Lista
+            </a>
+        </div>
+
+        <div class="form-container">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-car"></i> Informações do Carro
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form th:action="${action == 'edit'} ? @{/admin/cars/update/{id}(id=${car.id})} : @{/admin/cars}" th:object="${car}" method="post">
+                        <input type="hidden" th:field="*{id}" th:if="${action == 'edit'}">
+
+                        <div class="mb-3">
+                            <label for="name" class="form-label">
+                             Nome do Carro
+                            </label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   id="name" 
+                                   th:field="*{name}"
+                                   placeholder="Ex: Honda Civic, Toyota Corolla"
+                                   required>
+                            <div th:if="${#fields.hasErrors('name')}" class="text-danger">
+                                <span th:errors="*{name}"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="color" class="form-label">
+                                Cor
+                            </label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   id="color" 
+                                   th:field="*{color}"
+                                   placeholder="Digite a cor do carro"
+                                   required>
+                            <div th:if="${#fields.hasErrors('color')}" class="text-danger">
+                                <span th:errors="*{color}"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between btn-group-actions">
+                            <a href="/admin/cars" class="btn btn-secondary">
+                                Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <span th:text="${action == 'edit'} ? 'Atualizar Carro' : 'Salvar Carro'">Salvar Carro</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
